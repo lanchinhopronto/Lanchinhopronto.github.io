@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Lanchinho Pronto – Salgados prontos congelados</title>
+<meta name="claude:search" content="Modelo de site elegante para uma marca de salgados prontos congelados em potes, como coxinha, voltado a mães que buscam praticidade para o lanche dos filhos. Tem pote de vidro ilustrado, diferenciais, produtos, passo a passo de preparo, perguntas frequentes e pedido por WhatsApp. Visual sóbrio em verde e branco, parecido com uma loja gourmet.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F8F7F2; --surface:#FFFFFF; --ink:#1B2B27; --muted:#5C6B66; --pine:#17352E; --on-pine:#F3F1EA;
+  --sage:#E3EBE3; --gold:#C9973A; --line:#D9DED6; --glass:#EEF3EE; --lid:#17352E;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1D1A; --ink:#EEF0E8; --muted:#A3B2AC; --pine:#2B5B4E; --on-pine:#F3F1EA;
+    --sage:#1A2E29; --gold:#DDAF55; --line:#2A3F39; --glass:#1F3530; --lid:#2B5B4E; color-scheme:dark;
+    --surface:#162824;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1D1A; --surface:#162824; --ink:#EEF0E8; --muted:#A3B2AC; --pine:#2B5B4E; --on-pine:#F3F1EA;
+  --sage:#1A2E29; --gold:#DDAF55; --line:#2A3F39; --glass:#1F3530; --lid:#2B5B4E; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 "DM Sans",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:500;line-height:1.12;margin:0;letter-spacing:-.01em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.logo{font:600 24px "Fraunces",serif}
+nav{display:flex;gap:26px;align-items:center;font-size:15px}
+nav a{color:var(--ink);text-decoration:none}
+nav a.link{display:none}
+@media(min-width:720px){nav a.link{display:inline}}
+.btn{display:inline-block;background:var(--pine);color:var(--on-pine);text-decoration:none;font:500 16px "DM Sans",sans-serif;padding:14px 28px;border-radius:4px;border:1px solid var(--pine);transition:background .2s}
+.btn:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn:focus-visible,summary:focus-visible,nav a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+.btn.small{padding:9px 18px;font-size:14px}
+.hero{display:grid;gap:36px;align-items:center;padding:48px 0 64px}
+@media(min-width:820px){.hero{grid-template-columns:1.15fr .85fr;padding:72px 0 88px}}
+.hero h1{font-size:clamp(38px,6.4vw,64px)}
+.hero p{font-size:19px;color:var(--muted);max-width:29em;margin:20px 0 30px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.stage{background:var(--sage);border-radius:200px 200px 12px 12px;padding:44px 20px 34px;display:grid;place-items:center;position:relative}
+.jarbox{position:relative;width:min(240px,62vw)}
+.jarbox svg{width:100%;height:auto;display:block}
+.jarbox .lab{position:absolute;left:21%;width:58%;top:62%;height:21%;display:grid;place-items:center;text-align:center;font:500 clamp(12px,3vw,15px)/1.1 "Fraunces",serif;color:#1B2B27}
+.jarbox .lab small{display:block;font:400 10px "DM Sans",sans-serif;color:#5C6B66;margin-top:2px}
+.stage .cap{margin:20px 0 0;font-size:14px;color:var(--muted);text-align:center}
+.strip{background:var(--pine);color:var(--on-pine)}
+.strip ul{list-style:none;margin:0;padding:26px 0;display:grid;gap:18px}
+@media(min-width:760px){.strip ul{grid-template-columns:repeat(4,1fr)}}
+.strip b{font:500 19px "Fraunces",serif;display:block}
+.strip span{font-size:14px;opacity:.8}
+section{padding:72px 0}
+h2{font-size:clamp(30px,4.6vw,44px);margin-bottom:12px}
+.lead{color:var(--muted);max-width:34em;margin:0 0 36px}
+.grid{display:grid;gap:22px}
+@media(min-width:560px){.grid.four{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.grid.four{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.card .top{background:var(--sage);padding:26px 0 20px;display:grid;place-items:center}
+.card .top .jarbox{width:104px}
+.card .body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:22px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:16px}
+.price{font:500 19px "Fraunces",serif;color:var(--ink)}
+.note{font-size:14px;color:var(--muted);margin-top:22px}
+.steps{display:grid;gap:0;border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:56px 1fr;gap:6px 16px;padding:26px 0;border-bottom:1px solid var(--line)}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr);border-top:0}.step{grid-template-columns:1fr;border:0;border-top:1px solid var(--ink);padding:22px 28px 0 0}}
+.step i{font:500 34px "Fraunces",serif;color:var(--gold);font-style:normal}
+.step h3{font-size:22px;margin-bottom:4px}
+.step p{margin:0;color:var(--muted);font-size:16px}
+.split{display:grid;gap:36px}
+@media(min-width:820px){.split{grid-template-columns:.9fr 1.1fr}}
+.alt{background:var(--sage)}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{cursor:pointer;font:500 20px "Fraunces",serif;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--gold);font-size:26px;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq p{margin:10px 0 0;color:var(--muted);max-width:38em}
+.cta{background:var(--pine);color:var(--on-pine);border-radius:12px;padding:56px 26px;text-align:center}
+.cta h2{margin-bottom:10px}
+.cta p{margin:0 auto 26px;max-width:30em;opacity:.85}
+.cta .btn{background:var(--on-pine);color:#17352E;border-color:var(--on-pine)}
+.cta .btn:hover{background:var(--gold);border-color:var(--gold);color:#17352E}
+footer{padding:34px 0 46px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.kits{display:grid;gap:22px}
+@media(min-width:800px){.kits{grid-template-columns:repeat(3,1fr)}}
+.kit{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:28px 24px;display:flex;flex-direction:column;gap:8px}
+.kit .who{font:500 28px "Fraunces",serif}
+.kit .dur{color:var(--gold);font-weight:700;font-size:15px}
+.kit p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.kit .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:18px;border-top:1px solid var(--line)}
+:root{--coral:#C8502C;--on-coral:#fff;--butter:#FBE6A8;--sky:#D7E8F3;--blush:#F6D9D2}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--coral:#F08A66;--on-coral:#1B1410;--butter:#4A4224;--sky:#1F3A4D;--blush:#4A2C2A}}
+:root[data-theme="dark"]{--coral:#F08A66;--on-coral:#1B1410;--butter:#4A4224;--sky:#1F3A4D;--blush:#4A2C2A}
+.btn{background:var(--coral);border-color:var(--coral);color:var(--on-coral);border-radius:999px;font-weight:700}
+.cta .btn{background:var(--butter);border-color:var(--butter);color:#17352E}
+.stage{background:var(--butter)}
+.stage::before,.stage::after{content:"";position:absolute;border-radius:50%}
+.stage::before{top:16%;left:9%;width:20px;height:20px;background:var(--coral)}
+.stage::after{bottom:20%;right:8%;width:34px;height:34px;background:var(--sky)}
+.card:nth-child(2) .top{background:var(--butter)}
+.card:nth-child(3) .top{background:var(--sky)}
+.card:nth-child(4) .top{background:var(--blush)}
+.card .btn.small{padding:8px 18px}
+.kit:nth-child(1){border-top:5px solid var(--coral)}
+.kit:nth-child(2){border-top:5px solid var(--gold)}
+.kit:nth-child(3){border-top:5px solid #5B9BC4}
+.step i{width:46px;height:46px;border-radius:50%;background:var(--butter);color:var(--ink);display:grid;place-items:center;font-size:22px}
+.strip li{border-left:3px solid var(--gold);padding-left:14px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+button.btn{cursor:pointer}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;gap:10px;align-items:center;background:var(--pine);color:var(--on-pine);border:0;border-radius:999px;padding:14px 20px;font:700 16px "DM Sans",sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.fab span{background:var(--coral);color:var(--on-coral);min-width:24px;height:24px;border-radius:12px;display:grid;place-items:center;font-size:13px;padding:0 6px}
+.fab:focus-visible,.drawer button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.ov{position:fixed;inset:0;background:rgba(10,20,17,.55);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+.ov.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;right:0;top:0;bottom:0;width:min(420px,100%);background:var(--surface);color:var(--ink);z-index:50;transform:translateX(100%);visibility:hidden;transition:transform .25s,visibility .25s;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.drawer.on{transform:none;visibility:visible}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--line)}
+.dh h3{font-size:24px}
+.x{background:none;border:0;color:var(--ink);font-size:32px;line-height:1;cursor:pointer}
+.di{flex:1;overflow-y:auto;padding:8px 22px}
+.empty{color:var(--muted);padding:24px 0}
+.ir{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.in{font-weight:700;font-size:15px}
+.ip{color:var(--muted);font-size:14px}
+.qc{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.qc button{width:32px;height:32px;border-radius:50%;border:1px solid var(--ink);background:none;color:var(--ink);font-size:18px;cursor:pointer}
+.df{padding:18px 22px 22px;border-top:1px solid var(--line);display:grid;gap:12px}
+.tot{display:flex;justify-content:space-between;font:500 20px "Fraunces",serif}
+.df .btn{text-align:center}
+.df .btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+.df p{margin:0;font-size:13px;color:var(--muted);text-align:center}
+[hidden]{display:none!important}
+.meth{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.meth button{padding:11px 6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;font:500 15px "DM Sans",sans-serif;cursor:pointer}
+.meth button[aria-pressed="true"]{background:var(--pine);color:var(--on-pine);border-color:var(--pine)}
+.pf{display:grid;gap:16px}
+.aviso{background:var(--butter);border-left:5px solid var(--coral);border-radius:8px;padding:12px 14px;display:grid;gap:4px;font-size:14px;line-height:1.5}
+.aviso b{font:500 17px "Fraunces",serif}
+.pv{flex:1;overflow-y:auto;padding:14px 22px 24px;display:grid;gap:16px;align-content:start}
+.bk{background:none;border:0;color:var(--muted);font:500 14px "DM Sans",sans-serif;cursor:pointer;padding:0;text-align:left;justify-self:start}
+.pv h4{font:500 22px "Fraunces",serif;margin:0}
+.fld{display:grid;gap:6px;font-size:14px;color:var(--muted)}
+.fld input,.fld textarea,.fld select{font:400 16px "DM Sans",sans-serif;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.fld input:focus-visible,.fld textarea:focus-visible,.fld select:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.pix{background:var(--sage);border-radius:12px;padding:18px;display:grid;gap:12px;justify-items:center;text-align:center}
+.qr{width:150px;height:150px;background:#fff;border-radius:8px;padding:8px;color:#17352E}
+.pix small,.note2{color:var(--muted);font-size:13px}
+.note2{margin:0;text-align:center}
+.key{display:flex;gap:8px;align-items:center;justify-content:space-between;width:100%;background:var(--surface);border:1px dashed var(--ink);border-radius:8px;padding:8px 10px}
+.key code{font:500 14px "DM Sans",sans-serif;word-break:break-all;text-align:left}
+.key button{background:var(--pine);color:var(--on-pine);border:0;border-radius:999px;padding:7px 14px;font:700 13px "DM Sans",sans-serif;cursor:pointer;flex-shrink:0}
+.demo{font-size:13px;color:var(--ink);background:var(--butter);padding:9px 12px;border-radius:8px;margin:0}
+.pv .btn{text-align:center}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+@media(prefers-reduced-motion:reduce){.drawer,.ov{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="jar" viewBox="0 0 120 150">
+    <rect x="22" y="3" width="76" height="22" rx="4" style="fill:var(--lid)"/>
+    <path d="M26 27H94V36Q112 48 112 72V128Q112 146 94 146H26Q8 146 8 128V72Q8 48 26 36Z" style="fill:var(--glass);stroke:var(--ink);stroke-opacity:.35" stroke-width="2"/>
+    <g style="fill:var(--food,#D9A441)">
+      <path d="M38 96C28 100 24 114 30 126Q40 134 50 126C56 114 50 100 38 96Z"/>
+      <path d="M82 96C72 100 68 114 74 126Q84 134 94 126C100 114 94 100 82 96Z"/>
+      <path d="M60 88C48 93 43 109 50 123Q60 131 70 123C77 109 72 93 60 88Z"/>
+    </g>
+    <rect x="25" y="82" width="70" height="30" rx="3" style="fill:#FBFAF5" opacity=".95"/>
+  </symbol>
+</svg>
+
+<div class="wrap">
+  <header>
+    <div class="logo">Lanchinho Pronto</div>
+    <nav>
+      <a class="link" href="#produtos">Produtos</a>
+      <a class="link" href="#kits">Kits</a>
+      <a class="link" href="#preparo">Preparo</a>
+      <a class="link" href="#duvidas">Dúvidas</a>
+      <a class="btn small" href="https://wa.me/5500000000000" rel="noopener">Fazer pedido</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>Salgados prontos e congelados para o lanche dos seus filhos.</h1>
+      <p>Produtos congelados, organizados em potes práticos. Você tira do freezer, aquece e serve em poucos minutos, sem complicação.</p>
+      <div class="actions">
+        <a class="btn" href="https://wa.me/5500000000000" rel="noopener">Pedir pelo WhatsApp</a>
+        <a class="btn ghost" href="#produtos">Ver produtos</a>
+      </div>
+    </div>
+    <div>
+      <div class="stage" aria-hidden="true">
+        <div class="jarbox"><svg viewBox="0 0 120 150"><use href="#jar"/></svg>
+          <div class="lab"><div>Coxinha</div></div></div>
+      </div>
+      <p class="cap">Coxinha de frango (exemplo)</p>
+    </div>
+  </div>
+</div>
+
+<div class="strip"><div class="wrap"><ul>
+  <li><b>Produtos congelados</b><span>Do freezer direto para o preparo</span></li>
+  <li><b>Pronto em minutos</b><span>Aqueça na airfryer, no forno ou na frigideira</span></li>
+  <li><b>Sabores que as crianças gostam</b><span>Opções pensadas para o dia a dia</span></li>
+  <li><b>Entrega grátis no Green Village</b><span>Exclusivo para moradores do condomínio</span></li>
+</ul></div></div>
+
+<section id="produtos">
+  <div class="wrap">
+    <h2>Nossos potes</h2>
+    <p class="lead">Porções pensadas para a rotina da família. Estes são produtos de exemplo, em breve serão substituídos pelos seus.</p>
+    <div class="grid four">
+      <article class="card">
+        <div class="top"><div class="jarbox" style="--food:#D9A441"><svg viewBox="0 0 120 150"><use href="#jar"/></svg><div class="lab">Coxinha</div></div></div>
+        <div class="body"><h3>Coxinha de frango</h3><p>Massa macia e recheio cremoso de frango temperado.</p>
+        <div class="row"><span class="price">R$ 00,00</span><a class="btn small" href="https://wa.me/5500000000000" rel="noopener">Pedir</a></div></div>
+      </article>
+      <article class="card">
+        <div class="top"><div class="jarbox" style="--food:#E7BE5A"><svg viewBox="0 0 120 150"><use href="#jar"/></svg><div class="lab">Bolinha</div></div></div>
+        <div class="body"><h3>Bolinha de queijo</h3><p>Casquinha crocante e queijo derretido por dentro.</p>
+        <div class="row"><span class="price">R$ 00,00</span><a class="btn small" href="https://wa.me/5500000000000" rel="noopener">Pedir</a></div></div>
+      </article>
+      <article class="card">
+        <div class="top"><div class="jarbox" style="--food:#C98A3C"><svg viewBox="0 0 120 150"><use href="#jar"/></svg><div class="lab">Pastelzinho</div></div></div>
+        <div class="body"><h3>Mini pastel</h3><p>Tamanho ideal para as mãos pequenas.</p>
+        <div class="row"><span class="price">R$ 00,00</span><a class="btn small" href="https://wa.me/5500000000000" rel="noopener">Pedir</a></div></div>
+      </article>
+      <article class="card">
+        <div class="top"><div class="jarbox" style="--food:#D3A04E"><svg viewBox="0 0 120 150"><use href="#jar"/></svg><div class="lab">Enrolado</div></div></div>
+        <div class="body"><h3>Enroladinho</h3><p>Massa fofinha e recheio suave, ótimo para o lanche.</p>
+        <div class="row"><span class="price">R$ 00,00</span><a class="btn small" href="https://wa.me/5500000000000" rel="noopener">Pedir</a></div></div>
+      </article>
+    </div>
+    <p class="note">Valores e quantidades serão informados em breve.</p>
+  </div>
+</section>
+
+<section id="kits">
+  <div class="wrap">
+    <h2>Kits para a semana toda</h2>
+    <p class="lead">Escolha o kit de acordo com o número de crianças e de semanas, e deixe os lanches resolvidos. Os detalhes de cada kit serão preenchidos em breve.</p>
+    <div class="kits">
+      <article class="kit"><div class="who">1 criança</div><div class="dur">1 semana</div><p>5 lanches para ela comer ao longo da semana.</p><div class="row"><span class="price">R$ 00,00</span><a class="btn small" href="https://wa.me/5500000000000" rel="noopener">Pedir</a></div></article>
+      <article class="kit"><div class="who">2 crianças</div><div class="dur">2 semanas</div><p>Lanches para duas crianças durante duas semanas.</p><div class="row"><span class="price">R$ 00,00</span><a class="btn small" href="https://wa.me/5500000000000" rel="noopener">Pedir</a></div></article>
+      <article class="kit"><div class="who">3 crianças</div><div class="dur">3 semanas</div><p>Lanches para três crianças durante três semanas.</p><div class="row"><span class="price">R$ 00,00</span><a class="btn small" href="https://wa.me/5500000000000" rel="noopener">Pedir</a></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="preparo">
+  <div class="wrap">
+    <h2>Do freezer à mesa em poucos minutos</h2>
+    <p class="lead">Um preparo simples, sem sujeira e sem pressa.</p>
+    <div class="steps">
+      <div class="step"><i>1</i><div><h3>Retire do freezer</h3><p>Pegue a quantidade que precisar. O restante continua guardado no pote.</p></div></div>
+      <div class="step"><i>2</i><div><h3>Asse ou frite</h3><p>Na airfryer, no forno ou na frigideira, conforme a instrução do rótulo.</p></div></div>
+      <div class="step"><i>3</i><div><h3>Sirva quentinho</h3><p>Pronto para o lanche da escola, o fim de tarde ou uma visita inesperada.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div>
+      <h2>Menos correria na sua rotina</h2>
+    </div>
+    <div>
+      <p class="lead" style="margin-bottom:18px">Entre trabalho, escola e casa, o lanche das crianças precisa ser simples. O Lanchinho Pronto nasceu para que você tenha sempre uma boa opção à mão, sem passar horas na cozinha.</p>
+      <p class="lead" style="margin:0">Escolhemos salgados de sabor que as crianças gostam, congelados e prontos para aquecer, para você servir com tranquilidade.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt faq" id="duvidas">
+  <div class="wrap">
+    <h2>Dúvidas frequentes</h2>
+    <p class="lead">Respostas de exemplo, vamos ajustar com as suas informações.</p>
+    <details><summary>Quanto tempo dura no freezer?</summary><p>Informaremos o prazo de validade de cada produto no rótulo do pote.</p></details>
+    <details><summary>Como funciona a entrega?</summary><p>No condomínio Green Village a entrega é grátis. Para fora do condomínio, você precisa chamar uma moto Uber para levar o pedido até a sua casa.</p></details>
+    <details><summary>Quem pode comprar?</summary><p>Por enquanto atendemos os moradores do condomínio Green Village.</p></details>
+    <details><summary>Como escolho o horário de retirada?</summary><p>Os horários de retirada são 15:00, 17:00 e 19:00. Você escolhe um deles ao finalizar o pedido.</p></details>
+    <details><summary>Posso encomendar para festas?</summary><p>Sim, consulte quantidades e prazos pelo WhatsApp.</p></details>
+    <details><summary>Quais são as formas de pagamento?</summary><p>Pix, cartão de crédito e cartão de débito, direto no site ao finalizar o pedido.</p></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cta">
+      <h2>Faça seu primeiro pedido</h2>
+      <p>Chame no WhatsApp, escolha seus potes e combine a entrega. Atendemos com carinho.</p>
+      <a class="btn" href="https://wa.me/5500000000000" rel="noopener">Pedir pelo WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><footer><span>Lanchinho Pronto</span><span>Condomínio Green Village</span></footer></div>
+<button class="fab" id="fab" type="button" aria-label="Abrir carrinho">Carrinho <span id="cnt">0</span></button>
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="dr" aria-label="Carrinho" aria-hidden="true">
+  <div class="dh"><h3>Seu carrinho</h3><button class="x" id="cl" type="button" aria-label="Fechar carrinho">×</button></div>
+  <div class="di" id="items"></div>
+  <div class="df" id="cartft"><div class="tot"><span>Total</span><b id="tot">A definir</b></div><button class="btn" id="pay" type="button" disabled>Ir para o pagamento</button><p>Pix ou cartão. Entrega grátis no Green Village.</p></div>
+  <div class="pv" id="pv" hidden>
+    <button class="bk" id="bk" type="button">Voltar ao carrinho</button>
+    <h4>Pagamento</h4>
+    <p class="demo">Exemplo de como vai ficar. A chave Pix real será adicionada depois.</p>
+    <div class="aviso" role="note"><b>Aviso sobre a entrega</b><span>Dentro do condomínio Green Village a entrega é grátis. Para fora do condomínio, você precisa chamar uma moto Uber para levar o pedido até a sua casa.</span></div>
+    <label class="fld">Seu nome<input id="fn" autocomplete="name"></label>
+    <label class="fld">WhatsApp<input id="fp" type="tel" inputmode="tel" autocomplete="tel"></label>
+    <label class="fld">Endereço de entrega ou retirada<textarea id="fa" rows="2"></textarea></label>
+    <label class="fld">Horário de retirada<select id="fh"><option value="">Escolha um horário</option><option value="15:00">15:00</option><option value="17:00">17:00</option><option value="19:00">19:00</option></select></label>
+    <div class="meth" role="group" aria-label="Forma de pagamento"><button type="button" data-m="pix" aria-pressed="true">Pix</button><button type="button" data-m="cred" aria-pressed="false">Crédito</button><button type="button" data-m="deb" aria-pressed="false">Débito</button></div>
+    <div class="pix" id="pixbox">
+      <b>Pague com Pix</b>
+      <div class="qr"><svg viewBox="0 0 21 21" width="100%" height="100%" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M0 0h7v7H0zM1 1v5h5V1zM14 0h7v7h-7zM15 1v5h5V1zM0 14h7v7H0zM1 15v5h5V15zM2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 1h2v2H9zM9 5h2v2H9zM12 9h2v2h-2zM8 9h2v2H8zM16 10h3v2h-3zM10 13h2v3h-2zM14 14h2v2h-2zM18 16h2v4h-2zM9 18h3v2H9z"/></svg></div>
+      <small>QR Code de exemplo</small>
+      <div class="key"><code id="pk">chave-pix-de-exemplo</code><button id="cp" type="button">Copiar</button></div>
+      <div class="tot" style="width:100%"><span>Total</span><b id="pt">A definir</b></div>
+    </div>
+    <div id="pixfoot" class="pf"><a class="btn" id="go" href="#">Já paguei, enviar comprovante</a>
+    <p class="note2">Depois de pagar, envie o comprovante pelo WhatsApp para confirmarmos o seu pedido.</p></div>
+    <div class="pix" id="cardbox" hidden>
+      <b id="ctitle">Cartão de crédito</b>
+      <p class="note2">Você será levado a uma página segura de pagamento para informar os dados do cartão. Não pedimos o número do cartão aqui no site.</p>
+      <div class="tot" style="width:100%"><span>Total</span><b id="ct">A definir</b></div>
+      <a class="btn" id="cardgo" href="#" style="width:100%">Pagar com cartão de crédito</a>
+      <p class="note2">Assim que o pagamento for aprovado, a confirmação chega automaticamente. (Exemplo: o link de pagamento real será adicionado depois.)</p>
+    </div>
+  </div>
+</aside>
+<script>
+(function(){
+var items=[],WA='https://wa.me/5500000000000';
+function $(i){return document.getElementById(i)}
+function fmt(v){return 'R$ '+v.toFixed(2).replace('.',',')}
+function mk(it,t,d,l){var b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-label',l+' '+it.n);b.onclick=function(){it.q+=d;if(it.q<1)items.splice(items.indexOf(it),1);render()};return b}
+function render(){
+  var box=$('items'),n=0,t=0;box.textContent='';
+  if(!items.length){var e=document.createElement('p');e.className='empty';e.textContent='Seu carrinho está vazio. Adicione um produto ou kit para começar.';box.appendChild(e)}
+  items.forEach(function(it){
+    n+=it.q;t+=it.q*it.p;
+    var r=document.createElement('div');r.className='ir';
+    var l=document.createElement('div');var a=document.createElement('div');a.className='in';a.textContent=it.n;l.appendChild(a);
+    if(it.p>0){var pr=document.createElement('div');pr.className='ip';pr.textContent=fmt(it.p);l.appendChild(pr)}
+    var c=document.createElement('div');c.className='qc';
+    var q=document.createElement('span');q.textContent=it.q;
+    c.appendChild(mk(it,'−',-1,'Diminuir'));c.appendChild(q);c.appendChild(mk(it,'+',1,'Aumentar'));
+    r.appendChild(l);r.appendChild(c);box.appendChild(r);
+  });
+  $('cnt').textContent=n;$('tot').textContent=t>0?fmt(t):'A definir';
+  var msg='Olá! Quero fazer este pedido:\n'+items.map(function(i){return '- '+i.q+'x '+i.n}).join('\n');
+  if(t>0)msg+='\nTotal: '+fmt(t);
+  msgBase=msg;$('pay').disabled=!n;$('pt').textContent=t>0?fmt(t):'A definir';$('ct').textContent=$('pt').textContent;upd();
+}
+var msgBase='';
+function upd(){
+  var m=msgBase+'\n\nNome: '+$('fn').value+'\nWhatsApp: '+$('fp').value+'\nEntrega ou retirada: '+$('fa').value+'\nHorário para pegar: '+$('fh').value+'\nPagamento: Pix (comprovante em anexo)';
+  var g=$('go');g.href=WA+'?text='+encodeURIComponent(m);g.target='_blank';g.rel='noopener';
+}
+['fn','fp','fa','fh'].forEach(function(i){$(i).addEventListener('input',upd)});
+$('pay').onclick=function(){view(true);$('fn').focus()};
+$('bk').onclick=function(){view(false)};
+var M={pix:'Pix',cred:'Cartão de crédito',deb:'Cartão de débito'};
+document.querySelectorAll('.meth button').forEach(function(b){b.onclick=function(){
+  var m=b.dataset.m,pix=m==='pix';
+  document.querySelectorAll('.meth button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+  $('pixbox').hidden=!pix;$('pixfoot').hidden=!pix;$('cardbox').hidden=pix;
+  $('ctitle').textContent=M[m];
+  $('cardgo').textContent='Pagar com '+(m==='cred'?'cartão de crédito':'cartão de débito');
+}});
+$('cardgo').onclick=function(e){e.preventDefault();if(!$('fn').value.trim()){$('fn').focus();return}$('cardgo').textContent='Link de pagamento de exemplo'};
+$('cp').onclick=function(){
+  var b=$('cp'),t=$('pk').textContent;
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copiado'},function(){b.textContent='Copie manualmente'});
+  setTimeout(function(){b.textContent='Copiar'},1800);
+};
+function view(p){$('items').hidden=p;$('cartft').hidden=p;$('pv').hidden=!p}
+function open(o){if(!o)view(false);$('dr').classList.toggle('on',o);$('ov').classList.toggle('on',o);$('dr').setAttribute('aria-hidden',o?'false':'true');if(o)$('cl').focus();else $('fab').focus()}
+$('fab').onclick=function(){open(true)};
+$('cl').onclick=function(){open(false)};
+$('ov').onclick=function(){open(false)};
+$('go').onclick=function(e){if(!items.length){e.preventDefault();return}var m=!$('fn').value.trim()?'fn':!$('fh').value?'fh':'';if(m){e.preventDefault();$(m).focus()}};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')open(false)});
+document.querySelectorAll('.card,.kit').forEach(function(c){
+  var a=c.querySelector('a.btn'),h=c.querySelector('h3'),name;
+  if(h){name=h.textContent}else{name='Kit '+c.querySelector('.who').textContent+' – '+c.querySelector('.dur').textContent}
+  var p=parseFloat((c.querySelector('.price').textContent.replace(/[^\d,]/g,'')||'0').replace(',','.'))||0;
+  var b=document.createElement('button');b.type='button';b.className='btn small';b.textContent='Adicionar';
+  a.replaceWith(b);
+  b.onclick=function(){
+    var f=items.filter(function(i){return i.n===name})[0];
+    if(f)f.q++;else items.push({n:name,p:p,q:1});
+    render();b.textContent='Adicionado';setTimeout(function(){b.textContent='Adicionar'},1300);
+  };
+});
+render();
+})();
+</script>
+</body>
+</html>
